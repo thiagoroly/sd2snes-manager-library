@@ -98,6 +98,10 @@ export function activeAsset(game, type, bucket) {
  *
  * The GameDB row is the authority because it was selected by exact CRC. We only parse the row's
  * canonical filename; the user's local filename can be arbitrary.
+ *
+ * @param {object|null|undefined} romRow
+ * @param {string|null|undefined} bucket
+ * @returns {{revision: number|null, kind: 'unknown'|'normal'|'special', label: string|null}}
  */
 export function releaseDescriptor(romRow, bucket = null) {
   if (!romRow) return { revision: null, kind: 'unknown', label: null };
