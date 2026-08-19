@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "baseUrl": "https://senacsp.atlassian.net",
+  "projectKey": "PTI2310",
+  "boardId": 4073,
+  "restApiPath": "/rest/api/2",
+  "restApiV3Path": "/rest/api/3",
+  "agileApiPath": "/rest/agile/1.0",
+  "searchPath": "/rest/api/2/search",
+  "contentFormat": "adf",
+  "assigneeIdentifier": "accountId",
+  "authentication": {
+    "type": "basic",
+    "username": "thiago.rgomes@sp.senac.br",
+    "tokenEnvVar": "JIRA_API_TOKEN"
+  },
+  "fieldMappings": {
+    "acceptanceCriteria": "",
+    "storyPoints": "",
+    "epicLink": "",
+    "sprint": ""
+  },
+  "additionalFields": [],
+  "export": {
+    "jql": "key in (PROJETOTI-2310, PTI2310-44, PTI2310-45, PTI2310-46, PTI2310-47, PTI2310-48, PTI2310-141, PTI2310-142, PTI2310-143, PTI2310-144, PTI2310-145, PTI2310-146, PTI2310-147, PTI2310-148) ORDER BY key ASC",
+    "maxIssues": 50,
+    "pageSize": 50,
+    "includeCustomFieldCatalogInMarkdown": false
+  },
+  "discovery": {
+    "issueTypes": [
+      "Story",
+      "Tarefa",
+      "Sub-task"
+    ],
+    "transitionIssueKeys": [
+      "PTI2310-44",
+      "PTI2310-141"
+    ],
+    "editMetadataIssueKeys": [
+      "PTI2310-44",
+      "PTI2310-141"
+    ],
+    "allowedValuesLimit": 50
+  },
+  "ignoredUsers": [
+    {
+      "displayName": "Dagoberto Carlotti de Faria",
+      "emailAddress": "dfaria@sp.senac.br",
+      "accountId": "",
+      "name": ""
+    }
+  ],
+  "writeProtection": {
+    "protectedIssueKeys": [
+      "PTI2310-45",
+      "PTI2310-46",
+      "PTI2310-47",
+      "PTI2310-48"
+    ]
+  }
+}

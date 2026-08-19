@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "contentFormat": "adf",
+  "restApiPath": "/rest/api/2",
+  "restApiV3Path": "/rest/api/3",
+  "agileApiPath": "/rest/agile/1.0",
+  "searchMode": "auto",
+  "assigneeIdentifier": "accountId",
+  "workflowPolicy": {
+    "onlinePreflightBeforeApply": true,
+    "rediscoverBeforeEveryTransition": true,
+    "allowMultipleTransitionsPerExecution": true,
+    "determineFinalTargetBeforeAuthoring": true,
+    "minimizeContractsToFinalTarget": true,
+    "requireFinalTargetMetadataForTransitions": true,
+    "avoidIntermediateCapabilityExports": true,
+    "requireMergeRequestToExitDevelopment": true,
+    "requireTestEvidenceToExitTest": true,
+    "requireEvidenceForCompletedStages": true,
+    "stopAtFirstBlocker": true,
+    "preventContractReplay": true,
+    "neverPublishWithOpenOperationalDependencies": true
+  },
+  "assignmentPolicy": {
+    "assignee": "@currentUser",
+    "technicalTestOwner": "@currentUser",
+    "technicalHomologationOwner": "@currentUser",
+    "technicalProductionOwner": "@currentUser"
+  },
+  "metadataPolicy": {
+    "writeActualDates": true,
+    "writeDerivedDates": true,
+    "writeForecasts": "confirmed-only",
+    "requireSourceForForecast": true,
+    "overwriteExistingValues": false
+  },
+  "writeProtection": {
+    "protectedIssueSummaries": [
+      "Catálogo de serviços",
+      "Arquitetura, Middleware e SI",
+      "Matriz de atendimento",
+      "Repasse de conhecimento"
+    ]
+  },
+  "gitIntegration": {
+    "provider": "gitlab",
+    "developmentTargetBranch": "desenvolvimento",
+    "createMergeRequestAfterFirstPush": true,
+    "initialMergeRequestState": "draft",
+    "requireIssueKeyInBranch": true,
+    "requireIssueKeyInMergeRequestTitle": true,
+    "requireMergeRequestEvidenceForCodeChanges": true
+  },
+  "issueEnrichment": {
+    "descriptionSections": [
+      "Objetivo",
+      "Contexto",
+      "Escopo",
+      "Critérios de aceite",
+      "Dependências",
+      "Estratégia de testes"
+    ],
+    "completionCommentSections": [
+      "Implementação realizada",
+      "APIs e exemplos",
+      "Testes executados",
+      "Resultados",
+      "Limitações e dependências",
+      "Documentação atualizada",
+      "Evidência Git"
+    ]
+  }
+}
