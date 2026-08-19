@@ -8,6 +8,12 @@ describe('GameDB ROM release descriptor', () => {
     });
   });
 
+  it('reads the canonical filename from the current GameDB romName field', () => {
+    expect(releaseDescriptor({ crc32: 'DED53C64', romName: 'Mega Man X (USA) (Rev 1).sfc' }, 'U')).toEqual({
+      revision: 1, kind: 'normal', label: null,
+    });
+  });
+
   it('extracts a true No-Intro revision', () => {
     expect(releaseDescriptor({ name: 'Mega Man X (USA) (Rev 1).sfc' }, 'U')).toEqual({
       revision: 1, kind: 'normal', label: null,

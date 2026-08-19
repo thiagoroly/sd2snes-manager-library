@@ -105,7 +105,9 @@ export function activeAsset(game, type, bucket) {
  */
 export function releaseDescriptor(romRow, bucket = null) {
   if (!romRow) return { revision: null, kind: 'unknown', label: null };
-  const raw = String(romRow.name || romRow.filename || romRow.file || romRow.rom || '');
+  // GameDB's current `GameWithRelations.roms[]` rows expose the canonical No-Intro filename as
+  // `romName`. Keep the legacy aliases as fallbacks for cached/older payload contracts.
+  const raw = String(romRow.romName || romRow.name || romRow.filename || romRow.file || romRow.rom || '');
   if (!raw) return { revision: null, kind: 'unknown', label: null };
 
   const stem = raw.replace(/\.[^.]+$/, '');
