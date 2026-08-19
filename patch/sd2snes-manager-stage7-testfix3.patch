@@ -1,0 +1,32 @@
+diff --git a/web/src/app/lib/gamedb-release.spec.ts b/web/src/app/lib/gamedb-release.spec.ts
+index 0695fb9..e8850bb 100644
+--- a/web/src/app/lib/gamedb-release.spec.ts
++++ b/web/src/app/lib/gamedb-release.spec.ts
+@@ -8,6 +8,12 @@ describe('GameDB ROM release descriptor', () => {
+     });
+   });
+ 
++  it('reads the canonical filename from the current GameDB romName field', () => {
++    expect(releaseDescriptor({ crc32: 'DED53C64', romName: 'Mega Man X (USA) (Rev 1).sfc' }, 'U')).toEqual({
++      revision: 1, kind: 'normal', label: null,
++    });
++  });
++
+   it('extracts a true No-Intro revision', () => {
+     expect(releaseDescriptor({ name: 'Mega Man X (USA) (Rev 1).sfc' }, 'U')).toEqual({
+       revision: 1, kind: 'normal', label: null,
+diff --git a/web/src/app/lib/gamedb.js b/web/src/app/lib/gamedb.js
+index 6ef0aa2..5317a1d 100644
+--- a/web/src/app/lib/gamedb.js
++++ b/web/src/app/lib/gamedb.js
+@@ -105,7 +105,9 @@ export function activeAsset(game, type, bucket) {
+  */
+ export function releaseDescriptor(romRow, bucket = null) {
+   if (!romRow) return { revision: null, kind: 'unknown', label: null };
+-  const raw = String(romRow.name || romRow.filename || romRow.file || romRow.rom || '');
++  // GameDB's current `GameWithRelations.roms[]` rows expose the canonical No-Intro filename as
++  // `romName`. Keep the legacy aliases as fallbacks for cached/older payload contracts.
++  const raw = String(romRow.romName || romRow.name || romRow.filename || romRow.file || romRow.rom || '');
+   if (!raw) return { revision: null, kind: 'unknown', label: null };
+ 
+   const stem = raw.replace(/\.[^.]+$/, '');
